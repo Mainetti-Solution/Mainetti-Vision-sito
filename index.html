@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mainetti Vision | Ispezioni con Droni & Termografia</title>
+  <meta name="description" content="Mainetti Vision: ispezioni aeree con droni, termografia, fotovoltaico, tetti e grondaie. Report professionali e interventi mirati." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="icon.png" type="image/png" />
+
+  <!-- Open Graph (social preview) -->
+  <meta property="og:title" content="Mainetti Vision | Ispezioni con Droni & Termografia" />
+  <meta property="og:description" content="Ispezioni aeree con droni: FV, tetti, grondaie. Report chiari, prove fotografiche e analisi termica." />
+  <meta property="og:type" content="website" />
+  <!-- Metti un'immagine in root chiamata og-cover.jpg (1200x630 consigliato) -->
+  <meta property="og:image" content="og-cover.jpg" />
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,0.06);
+      --card2: rgba(255,255,255,0.08);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.72);
+      --line: rgba(255,255,255,0.12);
+      --accent: #1fd18a;    /* verde mainetti-vision */
+      --accent2: #6de3ff;   /* azzurro tecnico leggero */
+      --shadow: 0 18px 60px rgba(0,0,0,0.45);
+      --radius: 18px;
+      --max: 1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(900px 500px at 10% 10%, rgba(31,209,138,0.20), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(109,227,255,0.16), transparent 60%),
+        radial-gradient(900px 500px at 70% 90%, rgba(31,209,138,0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 24px; }
+
+    /* Header */
+    header{
+      position: sticky; top: 0;
+      backdrop-filter: blur(14px);
+      background: rgba(11,18,32,0.70);
+      border-bottom: 1px solid var(--line);
+      z-index: 50;
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap: 14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap: 12px;
+      min-width: 240px;
+    }
+    .logo{
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      display:flex; align-items:center; justify-content:center;
+      border: 1px solid rgba(255,255,255,0.10);
+      overflow: hidden;
+    }
+    .logo img{ width: 100%; height: 100%; object-fit: cover; }
+    .brand h1{ margin: 0; font-size: 15px; letter-spacing: 0.4px; }
+    .brand small{ color: var(--muted); display:block; margin-top: 2px; font-size: 12px; }
+
+    .menu{
+      display:flex; gap: 14px; align-items:center; flex-wrap: wrap; justify-content: flex-end;
+    }
+    .menu a{
+      font-size: 13px; color: var(--muted);
+      padding: 10px 10px; border-radius: 12px;
+    }
+    .menu a:hover{ background: rgba(255,255,255,0.06); color: var(--text); }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      box-shadow: none;
+      cursor: pointer;
+      transition: transform .12s ease, background .12s ease, border .12s ease;
+      user-select: none;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(255,255,255,0.18);
+    }
+    .btn.primary{
+      border-color: rgba(31,209,138,0.35);
+      background: linear-gradient(135deg, rgba(31,209,138,0.20), rgba(109,227,255,0.10));
+    }
+    .btn.primary:hover{
+      border-color: rgba(31,209,138,0.55);
+      background: linear-gradient(135deg, rgba(31,209,138,0.28), rgba(109,227,255,0.14));
+    }
+
+    /* Hero */
+    .hero{
+      padding: 44px 0 26px;
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .kicker{
+      display:inline-flex; gap: 10px; align-items:center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .dot{
+      width: 7px; height: 7px; border-radius: 99px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(31,209,138,0.14);
+    }
+    .hero h2{
+      margin: 14px 0 10px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.04;
+      letter-spacing: -0.8px;
+    }
+    .hero p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+    .heroActions{
+      margin-top: 18px;
+      display:flex; gap: 12px; flex-wrap: wrap;
+      align-items:center;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .stat{
+      padding: 14px;
+    }
+    .stat b{
+      display:block;
+      font-size: 18px;
+      letter-spacing: -0.2px;
+    }
+    .stat span{
+      display:block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    /* Sections */
+    section{ padding: 26px 0; }
+    .titleRow{
+      display:flex; align-items:flex-end; justify-content:space-between; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    h3{
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.2px;
+    }
+    .sub{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .feature{
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius);
+    }
+    .feature .ic{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      display:flex; align-items:center; justify-content:center;
+      background: rgba(31,209,138,0.12);
+      border: 1px solid rgba(31,209,138,0.22);
+      margin-bottom: 12px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.92);
+    }
+    .feature b{ display:block; margin-bottom: 6px; }
+    .feature p{ margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    /* Pricing */
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .priceCard{
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.05);
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .priceCard.recommended{
+      background: linear-gradient(135deg, rgba(31,209,138,0.18), rgba(109,227,255,0.08));
+      border-color: rgba(31,209,138,0.35);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .badge{
+      align-self:flex-start;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(31,209,138,0.35);
+      background: rgba(31,209,138,0.14);
+      color: rgba(255,255,255,0.92);
+      font-weight: 700;
+    }
+    .priceTop{ display:flex; align-items:flex-end; justify-content:space-between; gap: 10px; }
+    .priceTop b{ font-size: 16px; }
+    .price{
+      font-size: 22px;
+      letter-spacing: -0.4px;
+    }
+    .price small{ font-size: 12px; color: var(--muted); }
+    ul{
+      margin: 0; padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .spacer{ flex: 1; }
+    .mini{
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      line-height: 1.55;
+    }
+
+    /* Process */
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .step{
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.05);
+    }
+    .num{
+      width: 32px; height: 32px;
+      border-radius: 12px;
+      display:flex; align-items:center; justify-content:center;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+    .step b{ display:block; margin-bottom: 6px; }
+    .step p{ margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    /* FAQ */
+    .faq{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    details{
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    summary{
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    details p{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer{
+      border-top: 1px solid var(--line);
+      padding: 26px 0 36px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footgrid{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      align-items:start;
+    }
+    .footlinks{ display:flex; gap: 10px; flex-wrap: wrap; justify-content:flex-end; }
+    .footlinks a{ padding: 8px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.04); }
+    .footlinks a:hover{ background: rgba(255,255,255,0.08); }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{ grid-template-columns: 1fr; }
+      .stats{ grid-template-columns: 1fr 1fr; }
+      .grid3{ grid-template-columns: 1fr; }
+      .pricing{ grid-template-columns: 1fr; }
+      .steps{ grid-template-columns: 1fr 1fr; }
+      .faq{ grid-template-columns: 1fr; }
+      .footgrid{ grid-template-columns: 1fr; }
+      .footlinks{ justify-content:flex-start; }
+      .brand{ min-width: unset; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo" aria-label="Logo Mainetti Vision">
+          <img src="icon.png" alt="Logo Mainetti Vision">
+        </div>
+        <div>
+          <h1>MAINETTI VISION</h1>
+          <small>Ispezioni aeree con droni · Termografia · Report</small>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Navigazione">
+        <a href="#servizi">Servizi</a>
+        <a href="#pacchetti">Pacchetti</a>
+        <a href="#processo">Processo</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn primary" href="#contatto">Richiedi preventivo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div>
+        <div class="kicker"><span class="dot"></span> Diagnosi rapida. Prove fotografiche. Decisioni chiare.</div>
+        <h2>Ispezioni con droni per fotovoltaico, tetti e grondaie.</h2>
+        <p>
+          Mainetti Vision ti aiuta a individuare anomalie e difetti senza ponteggi, senza rischi e con una documentazione
+          ordinata: <b>RGB + Termografia</b> e report professionali, pronti per manutenzione, assicurazioni o interventi mirati.
+        </p>
+
+        <div class="heroActions">
+          <a class="btn primary" href="#contatto">📩 Richiedi un sopralluogo</a>
+          <a class="btn" href="#pacchetti">💼 Vedi i pacchetti</a>
+          <a class="btn" href="#mainetti-solution">🔗 Collegamento con Mainetti Solution</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="card stat">
+          <b>RGB + IR</b>
+          <span>Visione completa: immagini reali + lettura termica dove serve.</span>
+        </div>
+        <div class="card stat">
+          <b>Report chiaro</b>
+          <span>Foto, annotazioni, descrizioni e raccomandazioni operative.</span>
+        </div>
+        <div class="card stat">
+          <b>Interventi mirati</b>
+          <span>Riduci costi: vai subito sul punto giusto, con prove documentate.</span>
+        </div>
+        <div class="card stat">
+          <b>Approccio “pro”</b>
+          <span>Metodo standardizzato, replicabile e presentabile al cliente.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIZI -->
+    <section id="servizi">
+      <div class="titleRow">
+        <div>
+          <h3>Cosa facciamo</h3>
+          <p class="sub">Servizi pensati per ispezioni tecniche, manutenzione preventiva e verifica anomalie.</p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="feature">
+          <div class="ic">☀️</div>
+          <b>Fotovoltaico</b>
+          <p>Ricerca di hotspot, stringhe sospette, pannelli anomali e zone di inefficienza con termografia e scatti di dettaglio.</p>
+        </div>
+        <div class="feature">
+          <div class="ic">🏠</div>
+          <b>Tetto</b>
+          <p>Controllo visivo dello stato generale, tegole, colmi, scossaline, infiltrazioni sospette e punti critici.</p>
+        </div>
+        <div class="feature">
+          <div class="ic">🌧️</div>
+          <b>Grondaie & lattoneria</b>
+          <p>Verifica ostruzioni, pendenze, giunzioni, rotture e punti a rischio (senza salire sul tetto).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACCHETTI -->
+    <section id="pacchetti">
+      <div class="titleRow">
+        <div>
+          <h3>Pacchetti</h3>
+          <p class="sub">Tre livelli, dal controllo rapido alla diagnosi completa con report super dettagliato.</p>
+        </div>
+        <div>
+          <button class="btn" id="togglePrices" type="button">Mostra prezzi indicativi</button>
+        </div>
+      </div>
+
+      <div class="pricing">
+        <div class="priceCard">
+          <div class="priceTop">
+            <b>BASE</b>
+            <div class="price" data-price="da CHF 280"><span class="priceText">Prezzi su richiesta</span></div>
+          </div>
+          <div class="mini">Ideale per un primo check e per capire “se c’è qualcosa che non va”.</div>
+          <ul>
+            <li>Ispezione <b>FV termografica</b> <i>oppure</i> <b>tetto + grondaie</b></li>
+            <li>Scatti panoramici + scatti essenziali</li>
+            <li>Indicazione “anomalia presente / assente”</li>
+            <li>Consegna immagini + sintesi breve</li>
+          </ul>
+          <div class="spacer"></div>
+          <div class="mini">Perfetto per manutenzione preventiva e per decidere se fare l’approfondimento.</div>
+        </div>
+
+        <div class="priceCard recommended">
+          <div class="badge">⭐ CONSIGLIATO</div>
+          <div class="priceTop">
+            <b>PRO</b>
+            <div class="price" data-price="da CHF 420"><span class="priceText">Prezzi su richiesta</span></div>
+          </div>
+          <div class="mini">Per chi vuole controllo completo e già indicazioni operative chiare.</div>
+          <ul>
+            <li>FV termografia + <b>tetto + grondaie</b></li>
+            <li>Approfondimento sulle zone sospette</li>
+            <li>Scatti mirati di dettaglio (RGB) su difetti</li>
+            <li>Mini report con evidenze principali</li>
+          </ul>
+          <div class="spacer"></div>
+          <div class="mini">Ottimo rapporto valore/tempo: spesso è quello che “risolve il problema”.</div>
+        </div>
+
+        <div class="priceCard">
+          <div class="priceTop">
+            <b>PREMIUM</b>
+            <div class="price" data-price="da CHF 650"><span class="priceText">Prezzi su richiesta</span></div>
+          </div>
+          <div class="mini">Diagnosi completa: documentazione pronta per clienti, amministrazioni e assicurazioni.</div>
+          <ul>
+            <li>Analisi dettagliata FV + tetto + grondaie</li>
+            <li>Sezione anomalie con descrizione e priorità</li>
+            <li>Report professionale completo (PDF)</li>
+            <li>Archivio digitale ordinato (foto + evidenze)</li>
+          </ul>
+          <div class="spacer"></div>
+          <div class="mini">Pensato per interventi importanti o quando servono prove solide.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section id="processo">
+      <div class="titleRow">
+        <div>
+          <h3>Come funziona</h3>
+          <p class="sub">Un flusso semplice e ripetibile, per risultati chiari e confrontabili.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <b>Brief & obiettivo</b>
+          <p>Capisco cosa vuoi verificare (FV, tetto, grondaie) e preparo il piano di ispezione.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <b>Volo & acquisizione</b>
+          <p>Scatti RGB + termici dove serve, con attenzione a sicurezza e qualità del dato.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <b>Analisi</b>
+          <p>Individuo anomalie, confronto immagini e seleziono le evidenze più utili.</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <b>Consegna</b>
+          <p>Ricevi immagini e report (in base al pacchetto) con indicazioni operative.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELAZIONE BRAND -->
+    <section id="mainetti-solution">
+      <div class="titleRow">
+        <div>
+          <h3>Mainetti Vision & Mainetti Solution</h3>
+          <p class="sub">Identità distinte, stesso standard: dall’ispezione alla soluzione pratica.</p>
+        </div>
+      </div>
+
+      <div class="feature" style="padding:18px;">
+        <b>Perché due brand?</b>
+        <p>
+          <b>Mainetti Vision</b> è il ramo dedicato alle <b>ispezioni aeree</b> e alla <b>diagnosi</b> (droni, termografia, report).
+          <br><br>
+          <b>Mainetti Solution</b> resta il riferimento per la <b>manutenzione</b> e gli <b>interventi tecnici</b>.
+          <br><br>
+          In pratica: <b>Vision vede</b> e documenta. <b>Solution risolve</b>.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="titleRow">
+        <div>
+          <h3>FAQ</h3>
+          <p class="sub">Le domande tipiche prima di prenotare.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Serve essere presenti durante l’ispezione?</summary>
+          <p>Non necessariamente. Se hai accesso e indicazioni chiare, possiamo operare e consegnare tutto digitalmente.</p>
+        </details>
+
+        <details>
+          <summary>La termografia dice “quanto rende” l’impianto?</summary>
+          <p>La termografia evidenzia anomalie termiche e sospetti (hotspot, disuniformità). Per la resa servono anche dati elettrici/inverter e misure dedicate.</p>
+        </details>
+
+        <details>
+          <summary>In quanto tempo ricevo il report?</summary>
+          <p>Dipende dal pacchetto e dalla complessità. Di solito consegna rapida: immagini subito e report a seguire.</p>
+        </details>
+
+        <details>
+          <summary>Operate in Ticino?</summary>
+          <p>Sì: operatività focalizzata in Ticino, con valutazione caso per caso per altre zone.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTATTO -->
+    <section id="contatto">
+      <div class="titleRow">
+        <div>
+          <h3>Contatto rapido</h3>
+          <p class="sub">Scrivimi 3 info e ti rispondo con una proposta concreta.</p>
+        </div>
+      </div>
+
+      <div class="grid3" style="grid-template-columns: 1.2fr 0.8fr 0.8fr;">
+        <div class="feature">
+          <b>Richiesta</b>
+          <p style="margin-bottom:10px;">Compila e invia: si apre la tua email con testo già pronto.</p>
+
+          <form id="quoteForm">
+            <label style="display:block; font-size:12px; color:var(--muted); margin: 8px 0 6px;">Nome</label>
+            <input required name="name" placeholder="Es. Mario Rossi"
+              style="width:100%; padding:12px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.06); color:var(--text); outline:none;" />
+
+            <label style="display:block; font-size:12px; color:var(--muted); margin: 10px 0 6px;">Località</label>
+            <input required name="place" placeholder="Es. Bellinzona"
+              style="width:100%; padding:12px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.06); color:var(--text); outline:none;" />
+
+            <label style="display:block; font-size:12px; color:var(--muted); margin: 10px 0 6px;">Cosa vuoi ispezionare?</label>
+            <select name="service"
+              style="width:100%; padding:12px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.06); color:var(--text); outline:none;">
+              <option>Fotovoltaico (termografia)</option>
+              <option>Tetto</option>
+              <option>Grondaie</option>
+              <option>FV + Tetto + Grondaie</option>
+            </select>
+
+            <label style="display:block; font-size:12px; color:var(--muted); margin: 10px 0 6px;">Note</label>
+            <textarea name="notes" rows="3" placeholder="Es. sospetto hotspot / infiltrazione / grondaia ostruita..."
+              style="width:100%; padding:12px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.06); color:var(--text); outline:none; resize:vertical;"></textarea>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <button class="btn primary" type="submit">Invia richiesta</button>
+              <button class="btn" type="button" id="copyText">Copia testo</button>
+            </div>
+
+            <p style="margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height:1.5;">
+              Suggerimento: se hai foto, aggiungile via WhatsApp dopo l’invio.
+            </p>
+          </form>
+        </div>
+
+        <div class="feature">
+          <b>WhatsApp</b>
+          <p>Scrivimi direttamente: più veloce per foto e dettagli.</p>
+          <!-- Sostituisci il numero -->
+          <a class="btn primary" href="https://wa.me/41786622588" target="_blank" rel="noopener">Apri WhatsApp</a>
+        </div>
+
+        <div class="feature">
+          <b>Social</b>
+          <p>Segui il progetto e i lavori reali.</p>
+          <!-- Sostituisci username -->
+          <a class="btn" href="https://instagram.com/mainettivision" target="_blank" rel="noopener">Instagram @mainettivision</a>
+          <div class="mini">Se vuoi, aggiungo anche link a Mainetti Solution e altre pagine.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footgrid">
+        <div>
+          <b style="color:var(--text);">MAINETTI VISION</b>
+          <div style="margin-top:6px;">
+            Ispezioni aeree con droni · Termografia · Report
+          </div>
+          <div style="margin-top:10px;">
+            © <span id="year"></span> Mainetti Vision · Parte dell’ecosistema Mainetti (Vision / Solution)
+          </div>
+        </div>
+        <div class="footlinks">
+          <a href="#top">Torna su</a>
+          <a href="#pacchetti">Pacchetti</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contatto">Contatto</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Anno footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Toggle prezzi (indicativi)
+    const toggleBtn = document.getElementById('togglePrices');
+    let showPrices = false;
+
+    toggleBtn.addEventListener('click', () => {
+      showPrices = !showPrices;
+      document.querySelectorAll('[data-price]').forEach(el => {
+        const label = el.querySelector('.priceText');
+        label.textContent = showPrices ? el.dataset.price : 'Prezzi su richiesta';
+      });
+      toggleBtn.textContent = showPrices ? 'Nascondi prezzi indicativi' : 'Mostra prezzi indicativi';
+    });
+
+    // Form -> mailto
+    const form = document.getElementById('quoteForm');
+    const copyBtn = document.getElementById('copyText');
+
+    function buildMessage(data){
+      return [
+        "Richiesta ispezione - Mainetti Vision",
+        "",
+        "Nome: " + data.name,
+        "Località: " + data.place,
+        "Servizio: " + data.service,
+        "Note: " + (data.notes || "-"),
+        "",
+        "Preferenza pacchetto (opzionale): BASE / PRO / PREMIUM",
+        "Disponibilità (opzionale): ...",
+      ].join("\n");
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
+      const subject = encodeURIComponent("Richiesta ispezione - Mainetti Vision");
+      const body = encodeURIComponent(buildMessage(data));
+
+      // TODO: sostituisci email
+      const to = "info@mainettivision.ch";
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
+      const text = buildMessage(data);
+      try{
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = "Copiato ✅";
+        setTimeout(()=> copyBtn.textContent = "Copia testo", 1600);
+      }catch(err){
+        alert("Copia non riuscita. Seleziona e copia manualmente:\n\n" + text);
+      }
+    });
+  </script>
+</body>
+</html>
